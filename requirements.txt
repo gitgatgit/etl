@@ -1,0 +1,7 @@
+apache-airflow==2.10.5
+dbt-core==1.7.0
+dbt-duckdb==1.7.0
+duckdb>=0.10.0
+requests==2.31.0
+python-dotenv==1.0.0
+pandas==2.1.4

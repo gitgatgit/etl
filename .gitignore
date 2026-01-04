@@ -1,0 +1,29 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Airflow
+airflow/airflow.db
+airflow/logs/
+airflow/webserver_config.py
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+dbt_project/profiles.yml
+
+# Data
+data/*.db
+data/*.db.wal
+
+# Environment & Secrets
+.env
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

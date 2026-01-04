@@ -1,0 +1,34 @@
+{{ config(
+    materialized='incremental',
+    unique_key='id'
+) }}
+
+WITH source AS (
+    SELECT * FROM {{ source('raw', 'raw_grok_responses') }}
+    
+    {% if is_incremental() %}
+    WHERE inserted_at > (SELECT MAX(response_timestamp) FROM {{ this }})
+    {% endif %}
+),
+
+cleaned AS (
+    SELECT
+        id,
+        TRIM(prompt) AS prompt_text,
+        TRIM(response) AS response_text,
+        LENGTH(response) AS response_length,
+        LENGTH(prompt) AS prompt_length,
+        model,
+        tokens_used,
+        prompt_tokens,
+        completion_tokens,
+        ROUND(CAST(completion_tokens AS DOUBLE) / NULLIF(prompt_tokens, 0), 2) AS token_efficiency,
+        has_search,
+        CAST(timestamp AS TIMESTAMP) AS response_timestamp,
+        DATE_TRUNC('hour', CAST(timestamp AS TIMESTAMP)) AS response_hour,
+        DATE_TRUNC('day', CAST(timestamp AS TIMESTAMP)) AS response_date,
+        inserted_at
+    FROM source
+)
+
+SELECT * FROM cleaned

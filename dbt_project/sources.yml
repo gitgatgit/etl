@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: main
+    tables:
+      - name: raw_grok_responses
+        description: Raw Grok API chat completion responses
+        columns:
+          - name: id
+            description: Unique response ID from Grok API
+            tests:
+              - unique
+              - not_null
+          - name: timestamp
+            description: When the request was made
+            tests:
+              - not_null
+          - name: tokens_used
+            description: Total tokens consumed (prompt + completion)
+          - name: prompt
+            description: User prompt sent to Grok
+          - name: response
+            description: Grok's response text

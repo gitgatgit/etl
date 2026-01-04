@@ -1,0 +1,7 @@
+grok_pipeline:
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/pipeline.db
+      threads: 2
+  target: dev
